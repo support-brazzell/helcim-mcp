@@ -10,13 +10,14 @@ WORKDIR /app
 RUN corepack enable
 
 # Copy manifests first for layer caching
-COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
+COPY package.json pnpm-workspace.yaml pnpm-lock.yaml .npmrc ./
 COPY packages/core/package.json packages/core/
 COPY packages/mcp/package.json packages/mcp/
 COPY packages/webhooks/package.json packages/webhooks/
 COPY packages/fixtures/package.json packages/fixtures/
 
 RUN pnpm install --frozen-lockfile
+RUN pnpm rebuild esbuild
 
 # Copy source and build
 COPY tsconfig.base.json ./

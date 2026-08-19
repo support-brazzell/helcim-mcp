@@ -106,6 +106,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Rebuild native deps
+        run: pnpm rebuild esbuild
+
       - name: Build
         run: pnpm build
 
