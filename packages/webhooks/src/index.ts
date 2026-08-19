@@ -95,6 +95,14 @@ export class HelcimWebhookVerifier {
         'REPLAY_REJECTED',
       );
     }
+    // Reject timestamps too far in the future (clock-skew tolerance = maxAge).
+    // A future timestamp would otherwise pass the age check above.
+    if (ageMs < -maxAge) {
+      throw new HelcimWebhookError(
+        `Webhook timestamp is too far in the future (${Math.round(-ageMs / 1000)}s ahead of now). Rejecting to prevent replay.`,
+        'REPLAY_REJECTED',
+      );
+    }
 
     const matched = this.verifySignature(webhookSignature, webhookId, timestamp, rawBody);
     if (!matched) {

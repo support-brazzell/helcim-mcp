@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createHmac } from 'node:crypto';
 import { HelcimWebhookError, HelcimWebhookVerifier } from './index.js';
-import { webhookTestVector } from '../../fixtures/src/index.js';
+import { webhookTestVector } from '@helcim-mcp/fixtures';
 
 /**
  * Deterministic vectors from @helcim-mcp/fixtures. The vector timestamp is
@@ -238,6 +238,23 @@ describe('HelcimWebhookVerifier', () => {
       const result = verifier.verify(makeHeaders(), VECTOR.cardTransaction.body, {
         maxAgeMs: 3 * 60_000,
       });
+      expect(result.event.type).toBe('cardTransaction');
+    });
+
+    it('rejects a webhook timestamp too far in the future', () => {
+      // Set the clock BEFORE the vector timestamp (simulating a future event).
+      vi.setSystemTime(new Date(VECTOR_TS_MS - 10 * 60_000));
+
+      const err = captureError(() => verifier.verify(makeHeaders(), VECTOR.cardTransaction.body));
+      expect(err.code).toBe('REPLAY_REJECTED');
+      expect(err.message).toMatch(/future/i);
+    });
+
+    it('accepts a webhook timestamp within the future clock-skew tolerance', () => {
+      // 60s ahead is within the default 5-minute tolerance.
+      vi.setSystemTime(new Date(VECTOR_TS_MS - 60_000));
+
+      const result = verifier.verify(makeHeaders(), VECTOR.cardTransaction.body);
       expect(result.event.type).toBe('cardTransaction');
     });
   });
