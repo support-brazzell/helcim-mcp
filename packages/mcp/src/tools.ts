@@ -1,6 +1,5 @@
 import { z } from 'zod';
 import type {
-  HelcimClient,
   ListCustomersQuery,
   ListInvoicesQuery,
   ListCardTransactionsQuery,
@@ -291,5 +290,3 @@ export type {
   ListPaymentPlansQuery,
   ListSubscriptionsQuery,
 };
-
-export type ClientContext = { client: HelcimClient };
