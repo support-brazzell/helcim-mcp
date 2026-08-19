@@ -64,6 +64,19 @@ export HELCIM_API_TOKEN="your_token_here"
 node packages/mcp/dist/index.js
 ```
 
+### 2b. Run with Docker (optional)
+
+```bash
+docker build -t helcim-mcp .
+docker run --rm -e HELCIM_API_TOKEN=your_token_here helcim-mcp
+```
+
+### 2c. Run via npx (once published)
+
+```bash
+npx @helcim-mcp/server
+```
+
 ### 3. Connect it to an MCP client
 
 Add this to your MCP client config (e.g. Claude Desktop, Cursor, or any MCP
@@ -254,6 +267,15 @@ Next.js example.
 | `HELCIM_VERIFIER_TOKEN` | For webhooks     | Your Helcim webhook verifier token.                      |
 
 See [docs/environment.md](./docs/environment.md) for the full reference.
+
+## Reference
+
+- [Supported tools & API matrix](./docs/api-matrix.md) — every MCP tool and
+  core client method mapped to its Helcim endpoint.
+- [Architecture](./docs/architecture.md) — design decisions and data flow.
+- [Troubleshooting](./docs/troubleshooting.md) — common issues and fixes.
+- [Environment reference](./docs/environment.md) — all env vars.
+- [Release process](./docs/release.md) — how to cut a release.
 
 ---
 

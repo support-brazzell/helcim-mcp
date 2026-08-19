@@ -59,6 +59,10 @@ importers:
         version: 3.2.7(@types/node@22.20.1)
 
   packages/webhooks:
+    dependencies:
+      '@helcim-mcp/fixtures':
+        specifier: workspace:*
+        version: link:../fixtures
     devDependencies:
       typescript:
         specifier: ^5.7.2
