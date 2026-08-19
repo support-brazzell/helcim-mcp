@@ -1,7 +1,7 @@
 {
   "name": "@helcim-mcp/core",
   "version": "0.1.0",
-  "description": "Typed Helcim API client — read-safe, idempotency-aware, with normalized errors and secret redaction.",
+  "description": "Typed Helcim API client - read-safe, idempotency-aware, with normalized errors and secret redaction.",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

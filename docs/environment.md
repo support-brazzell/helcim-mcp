@@ -6,7 +6,7 @@ This document lists every environment variable used by `helcim-mcp`.
 
 | Variable            | Required | Default                     | Description                                                                                                                           |
 | ------------------- | -------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `HELCIM_API_TOKEN`  | Yes      | —                           | Your Helcim API token (from an API Access Configuration). Read-only use: General: Read, Settings: Read, Transaction Processing: None. |
+| `HELCIM_API_TOKEN`  | Yes      | -                           | Your Helcim API token (from an API Access Configuration). Read-only use: General: Read, Settings: Read, Transaction Processing: None. |
 | `HELCIM_BASE_URL`   | No       | `https://api.helcim.com/v2` | Override the base URL. Use `https://api.helcim.test/v2` for the Helcim test environment.                                              |
 | `HELCIM_DEBUG`      | No       | `false`                     | Set to `true` to enable redacted request logging.                                                                                     |
 | `HELCIM_TIMEOUT_MS` | No       | `15000`                     | Request timeout in milliseconds.                                                                                                      |
@@ -15,7 +15,7 @@ This document lists every environment variable used by `helcim-mcp`.
 
 | Variable                | Required     | Default | Description                                                        |
 | ----------------------- | ------------ | ------- | ------------------------------------------------------------------ |
-| `HELCIM_VERIFIER_TOKEN` | For webhooks | —       | Your Helcim webhook verifier token (from Integrations → Webhooks). |
+| `HELCIM_VERIFIER_TOKEN` | For webhooks | -       | Your Helcim webhook verifier token (from Integrations → Webhooks). |
 
 ## Write operations (future)
 

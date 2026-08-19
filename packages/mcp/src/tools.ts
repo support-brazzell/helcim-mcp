@@ -10,7 +10,7 @@ import type {
 
 /**
  * Zod input schemas for every MCP tool. These are the contract between an
- * MCP client (LLM) and the Helcim API — validated strictly so a model can't
+ * MCP client (LLM) and the Helcim API - validated strictly so a model can't
  * send malformed queries. The MCP SDK converts these to JSON Schema for the
  * client automatically.
  */
@@ -219,7 +219,7 @@ export const tools: ToolDef[] = [
   {
     name: 'list_customers',
     description:
-      'List Helcim customers. Supports partial search, customer code lookup, pagination, and optionally including stored card references (card F6L4 only — never full card numbers).',
+      'List Helcim customers. Supports partial search, customer code lookup, pagination, and optionally including stored card references (card F6L4 only - never full card numbers).',
     input: listCustomersInput,
   },
   {

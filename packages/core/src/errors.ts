@@ -71,7 +71,7 @@ export interface HelcimErrorOptions {
   rawBody?: string;
   /** The request method + path, for context. */
   request?: { method: string; url: string };
-  /** Headers returned by Helcim (rate-limit, request-id) — already redacted. */
+  /** Headers returned by Helcim (rate-limit, request-id) - already redacted. */
   responseHeaders?: Record<string, string>;
   cause?: unknown;
 }

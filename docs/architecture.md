@@ -21,19 +21,19 @@ decisions behind it.
 The core client is the single point of contact with the Helcim API. It
 encapsulates:
 
-- **Authentication** — sends the `api-token` header on every request.
-- **Base URL** — defaults to `https://api.helcim.com/v2`, overridable for
+- **Authentication** - sends the `api-token` header on every request.
+- **Base URL** - defaults to `https://api.helcim.com/v2`, overridable for
   the test environment (`https://api.helcim.test/v2`).
-- **Idempotency** — supports the `idempotency-key` header (required by the
+- **Idempotency** - supports the `idempotency-key` header (required by the
   Payment API for writes; the read client doesn't need it but the plumbing
   exists).
-- **Error normalization** — maps HTTP status codes to typed error classes
+- **Error normalization** - maps HTTP status codes to typed error classes
   (`HelcimApiError`, `HelcimRateLimitError`, `HelcimNetworkError`,
   `HelcimParseError`, `HelcimConfigError`, `HelcimSafetyError`), preserving
   the original Helcim `errors` object.
-- **Rate-limit handling** — reads `minute-limit-remaining` and
+- **Rate-limit handling** - reads `minute-limit-remaining` and
   `hour-limit-remaining` headers, retries on 429 with backoff.
-- **Secret redaction** — every log line and error message passes through
+- **Secret redaction** - every log line and error message passes through
   `redact()`.
 
 The client is **read-only by design**. It exposes no write methods in v1.
@@ -68,7 +68,7 @@ It provides:
 ### `@helcim-mcp/fixtures`
 
 Deterministic mock Helcim responses and webhook test vectors. These are
-synthetic — they never contain real merchant or customer data. They are
+synthetic - they never contain real merchant or customer data. They are
 shaped from the official Helcim OpenAPI contract so tests exercise realistic
 payload shapes.
 

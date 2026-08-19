@@ -1,6 +1,6 @@
 # @helcim-mcp/core
 
-Typed Helcim API client — read-safe, idempotency-aware, with normalized
+Typed Helcim API client - read-safe, idempotency-aware, with normalized
 errors and secret redaction.
 
 This is part of the [helcim-mcp](https://github.com/tejasghalsasi/helcim-mcp)

@@ -42,12 +42,12 @@ export function createServer(): McpServer {
       capabilities: {
         tools: {},
       },
-      instructions: `Helcim MCP server — READ-ONLY. This server exposes safe read operations against the Helcim API (customers, invoices, card transactions, card batches, recurring payment plans, subscriptions, connection test). It is deliberately NOT able to create, update, delete, or move money. No financial mutation tools exist in this server. Credentials are protected: the API token is read from the HELCIM_API_TOKEN environment variable, never logged, and redacted from all output.`,
+      instructions: `Helcim MCP server - READ-ONLY. This server exposes safe read operations against the Helcim API (customers, invoices, card transactions, card batches, recurring payment plans, subscriptions, connection test). It is deliberately NOT able to create, update, delete, or move money. No financial mutation tools exist in this server. Credentials are protected: the API token is read from the HELCIM_API_TOKEN environment variable, never logged, and redacted from all output.`,
     },
   );
 
   // ------------------------------------------------------------------
-  // Tool registry — iterate the declarative tool list.
+  // Tool registry - iterate the declarative tool list.
   // ------------------------------------------------------------------
 
   for (const tool of tools) {

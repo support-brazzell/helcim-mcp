@@ -42,7 +42,7 @@ request volume or add delays between calls.
 **Causes & fixes:**
 
 - **Wrong verifier token.** Confirm it in your Helcim account under
-  Integrations → Webhooks. The verifier base64-decodes it internally — do
+  Integrations → Webhooks. The verifier base64-decodes it internally - do
   NOT base64-encode it yourself.
 - **Tampered body.** The body must be the exact raw string Helcim sent. Do
   not re-serialize or reformat it before verification.

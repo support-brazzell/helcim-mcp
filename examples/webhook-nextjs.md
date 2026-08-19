@@ -43,7 +43,7 @@ export async function POST(req: Request) {
         break;
       }
       default:
-        // Unknown event type — Helcim only documents cardTransaction and
+        // Unknown event type - Helcim only documents cardTransaction and
         // terminalCancel. Log and ignore.
         break;
     }

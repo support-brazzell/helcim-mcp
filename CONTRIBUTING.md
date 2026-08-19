@@ -25,12 +25,12 @@ pnpm test
 
 ## Project structure
 
-- `packages/core` — typed Helcim API client.
-- `packages/mcp` — MCP server (read-only tools).
-- `packages/webhooks` — webhook verifier.
-- `packages/fixtures` — deterministic mock responses + test vectors.
-- `examples/` — copy-paste usage examples.
-- `docs/` — architecture, environment reference, troubleshooting.
+- `packages/core` - typed Helcim API client.
+- `packages/mcp` - MCP server (read-only tools).
+- `packages/webhooks` - webhook verifier.
+- `packages/fixtures` - deterministic mock responses + test vectors.
+- `examples/` - copy-paste usage examples.
+- `docs/` - architecture, environment reference, troubleshooting.
 
 ## Making changes
 
@@ -39,7 +39,7 @@ pnpm test
 3. Add or update tests. All new behavior must be tested.
 4. Run `pnpm build`, `pnpm test`, `pnpm typecheck`, `pnpm lint`.
 5. Open a pull request. CI runs lint, typecheck, tests, build, and a
-   dependency audit — no secrets are required for PR CI.
+   dependency audit - no secrets are required for PR CI.
 
 ## Commit message style
 

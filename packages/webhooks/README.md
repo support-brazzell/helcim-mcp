@@ -1,6 +1,6 @@
 # @helcim-mcp/webhooks
 
-Standalone Helcim webhook verification — HMAC-SHA256 signature verification,
+Standalone Helcim webhook verification - HMAC-SHA256 signature verification,
 timestamp validation, replay protection, typed events, and safe logging.
 
 This is part of the [helcim-mcp](https://github.com/tejasghalsasi/helcim-mcp)

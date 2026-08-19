@@ -1,6 +1,6 @@
-# helcim-mcp Review — Fix Plan for DeepSeek V4 Flash
+# helcim-mcp Review - Fix Plan for DeepSeek V4 Flash
 
-**Reviewer:** Marcus (GLM-5.2)
+**Reviewer:** GLM-5.2
 **Date:** 2026-08-19
 **Repo:** /root/helcim-mcp (github.com/tejasghalsasi/helcim-mcp, v0.1.0)
 
@@ -11,7 +11,7 @@ node scripts/smoke.mjs` and commit with `fix:` prefixes.
 
 ---
 
-## BUG-1 (HIGH): Error subclass `.name` is wrong — all show "HelcimError"
+## BUG-1 (HIGH): Error subclass `.name` is wrong - all show "HelcimError"
 
 **File:** `packages/core/src/errors.ts` line 92
 
@@ -43,7 +43,7 @@ HelcimRateLimitError's constructor (line 127) since `new.target.name`
 handles it automatically.
 
 **Test update:** The existing test at `errors.test.ts` line 106 asserts
-`err.name` is `'HelcimError'` — update it to expect `'HelcimApiError'`.
+`err.name` is `'HelcimError'` - update it to expect `'HelcimApiError'`.
 Add assertions for each subclass's `.name`.
 
 ---
@@ -58,14 +58,14 @@ the check passes. An attacker who captures a valid webhook payload and
 signature could replay it indefinitely by bumping the timestamp header
 and recomputing the signature (if they have the verifier token) or by
 replaying the exact headers (the timestamp is part of the signed content,
-so they can't change it without breaking the signature — but the current
+so they can't change it without breaking the signature - but the current
 code doesn't reject future timestamps at all, which is a defense-in-depth
 gap).
 
 **Actually:** Since the timestamp IS part of the signed content, an
 attacker cannot change the timestamp without invalidating the signature.
 So this is a defense-in-depth issue, not a direct exploit. But it's still
-wrong — future timestamps should be rejected as malformed.
+wrong - future timestamps should be rejected as malformed.
 
 **Fix:** After the `ageMs > maxAge` check, add a future-timestamp rejection:
 
@@ -88,7 +88,7 @@ and asserts `REPLAY_REJECTED`.
 
 ---
 
-## BUG-3 (MEDIUM): Dockerfile missing `.npmrc` copy — Docker build fails
+## BUG-3 (MEDIUM): Dockerfile missing `.npmrc` copy - Docker build fails
 
 **File:** `Dockerfile` line 13
 
@@ -111,7 +111,7 @@ warning).
 
 ---
 
-## BUG-4 (MEDIUM): MCP `bin` entry missing shebang — `npx helcim-mcp` fails
+## BUG-4 (MEDIUM): MCP `bin` entry missing shebang - `npx helcim-mcp` fails
 
 **File:** `packages/mcp/src/index.ts` line 1, `packages/mcp/package.json` line 9
 
@@ -133,7 +133,7 @@ packages/mcp/dist/index.js` after build.
 
 ## BUG-5 (LOW): Missing per-package README.md files
 
-**File:** All `packages/*/package.json` — `"files": ["dist", "README.md"]`
+**File:** All `packages/*/package.json` - `"files": ["dist", "README.md"]`
 
 **Problem:** Each package's `files` field includes `README.md` but no
 README.md exists in any package directory. `npm pack` would include a
@@ -155,13 +155,13 @@ be a 1-paragraph description with a link to the root README.
 just card F6L4 values. Any 10-digit numeric ID (phone numbers without
 dashes, transaction IDs, etc.) gets replaced with `<redacted-card-f6l4>`.
 
-**Impact:** Log readability — legitimate 10-digit IDs are replaced with
+**Impact:** Log readability - legitimate 10-digit IDs are replaced with
 misleading redaction placeholders. Not a security issue (over-redaction is
 safe), but a diagnostics quality issue.
 
 **Fix:** This is a documented tradeoff (the test at `redact.test.ts` line
 56 explicitly tests it). If you want to fix it, the F6L4 regex needs
-context awareness — only redact when preceded by `cardF6L4` or similar
+context awareness - only redact when preceded by `cardF6L4` or similar
 field names. For now, add a comment in the code documenting the tradeoff
 and leave the behavior as-is. If you do fix it, update the test.
 
@@ -177,7 +177,7 @@ in `http.ts` line 234 throws `HelcimApiError` instead.
 `HelcimSafetyError` was meant for the write-safety gate but the
 `assertWritesEnabled` method was removed during development.
 
-**Impact:** No runtime impact — the errors are exported but unused. But
+**Impact:** No runtime impact - the errors are exported but unused. But
 it's misleading: a senior payments engineer reading the code would expect
 `HelcimBusinessError` to be thrown by the strictSuccess path.
 
@@ -187,7 +187,7 @@ it's misleading: a senior payments engineer reading the code would expect
 (b) Remove both `HelcimBusinessError` and `HelcimSafetyError` from the
 exports and source if they're not going to be used.
 
-Option (a) is better — it makes the error type semantically meaningful.
+Option (a) is better - it makes the error type semantically meaningful.
 
 ---
 
@@ -199,13 +199,13 @@ Option (a) is better — it makes the error type semantically meaningful.
 callers in `http.ts` pass it, but the `HelcimError` constructor never
 assigns it to an instance property. The value is silently discarded.
 
-**Impact:** No runtime impact — the rawBody is redacted before being
+**Impact:** No runtime impact - the rawBody is redacted before being
 passed, and the error message already contains the formatted errors. But
 it's a dead code path that could confuse contributors.
 
 **Fix:** Either store `rawBody` as a readonly property on `HelcimError`
 (useful for debugging), or remove it from `HelcimErrorOptions` and stop
-passing it from `http.ts`. Storing it is more useful — add:
+passing it from `http.ts`. Storing it is more useful - add:
 
 ```typescript
 readonly rawBody?: string;
@@ -234,7 +234,7 @@ from `tools.ts` (it's only used for the dead type).
 **Problem:** The `audit` and `package` jobs run `pnpm install` but don't
 run `pnpm rebuild esbuild`. The `audit` job only runs `pnpm audit` so it
 doesn't need esbuild. But the `package` job runs `pnpm build` which only
-needs `tsc` — also fine. So this is a non-issue, but the `[ERR_PNPM_IGNORED_BUILDS]`
+needs `tsc` - also fine. So this is a non-issue, but the `[ERR_PNPM_IGNORED_BUILDS]`
 warning in CI logs is noisy.
 
 **Fix:** Add `pnpm rebuild esbuild` to the `package` job after install

@@ -6,13 +6,13 @@ This document describes how to cut a release.
 
 This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-- **Major** — breaking changes (e.g. removing a tool, changing the safety model).
-- **Minor** — new features (e.g. adding a read tool, adding a transport).
-- **Patch** — bug fixes, docs, tests.
+- **Major** - breaking changes (e.g. removing a tool, changing the safety model).
+- **Minor** - new features (e.g. adding a read tool, adding a transport).
+- **Patch** - bug fixes, docs, tests.
 
 ## Process
 
-1. **Update `CHANGELOG.md`** — move items from `[Unreleased]` to a new
+1. **Update `CHANGELOG.md`** - move items from `[Unreleased]` to a new
    versioned section.
 2. **Bump versions** in all `package.json` files (root + `packages/*`).
    Keep them in sync.

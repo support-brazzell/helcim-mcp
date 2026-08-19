@@ -8,12 +8,12 @@
 and easy for AI agents (and humans) to work with the Helcim payment platform.
 It ships three things:
 
-1. **`@helcim-mcp/server`** — an MCP server exposing **read-only** Helcim tools
+1. **`@helcim-mcp/server`** - an MCP server exposing **read-only** Helcim tools
    (customers, invoices, card transactions, card batches, recurring payment
    plans, subscriptions, connection test).
-2. **`@helcim-mcp/core`** — a typed, idempotency-aware Helcim API client with
+2. **`@helcim-mcp/core`** - a typed, idempotency-aware Helcim API client with
    normalized errors, rate-limit handling, and secret redaction.
-3. **`@helcim-mcp/webhooks`** — a standalone Helcim webhook verifier
+3. **`@helcim-mcp/webhooks`** - a standalone Helcim webhook verifier
    (HMAC-SHA256 signature verification, timestamp validation, replay
    protection, typed events).
 
@@ -21,9 +21,9 @@ It ships three things:
 
 ## Why would you use this?
 
-- **You want an AI agent to answer questions about your Helcim data** — "what
+- **You want an AI agent to answer questions about your Helcim data** - "what
   invoices are outstanding?", "show recent card transactions", "find the
-  customer for this invoice", "which subscriptions need attention?" — **without
+  customer for this invoice", "which subscriptions need attention?" - **without
   ever risking a financial mutation**.
 - **You want a clean, typed Helcim client** that handles the API's quirks
   (HTTP 200 ≠ success, `errors` object shapes, idempotency, rate limits,
@@ -32,7 +32,7 @@ It ships three things:
   comparison and replay protection, without re-inventing the HMAC scheme.
 
 The MCP server is **read-only by default**. It physically cannot create,
-update, delete, or move money — there are no such tools. Even a token with
+update, delete, or move money - there are no such tools. Even a token with
 full processing privileges cannot trigger a financial mutation through this
 server.
 
@@ -100,11 +100,11 @@ client):
 
 Once connected, your agent can call tools like:
 
-- `connection_test` — confirm the token works.
-- `list_invoices` with `status: "DUE"` — "what invoices are outstanding?"
-- `list_card_transactions` — "show recent card transactions."
-- `get_customer` — "find the customer for this invoice."
-- `list_subscriptions` with `hasFailedPayments: true` — "which subscriptions need attention?"
+- `connection_test` - confirm the token works.
+- `list_invoices` with `status: "DUE"` - "what invoices are outstanding?"
+- `list_card_transactions` - "show recent card transactions."
+- `get_customer` - "find the customer for this invoice."
+- `list_subscriptions` with `hasFailedPayments: true` - "which subscriptions need attention?"
 
 ---
 
@@ -270,12 +270,12 @@ See [docs/environment.md](./docs/environment.md) for the full reference.
 
 ## Reference
 
-- [Supported tools & API matrix](./docs/api-matrix.md) — every MCP tool and
+- [Supported tools & API matrix](./docs/api-matrix.md) - every MCP tool and
   core client method mapped to its Helcim endpoint.
-- [Architecture](./docs/architecture.md) — design decisions and data flow.
-- [Troubleshooting](./docs/troubleshooting.md) — common issues and fixes.
-- [Environment reference](./docs/environment.md) — all env vars.
-- [Release process](./docs/release.md) — how to cut a release.
+- [Architecture](./docs/architecture.md) - design decisions and data flow.
+- [Troubleshooting](./docs/troubleshooting.md) - common issues and fixes.
+- [Environment reference](./docs/environment.md) - all env vars.
+- [Release process](./docs/release.md) - how to cut a release.
 
 ---
 

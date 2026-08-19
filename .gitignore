@@ -19,7 +19,7 @@ pnpm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# Env files — never commit real secrets
+# Env files - never commit real secrets
 .env
 .env.*
 !.env.example

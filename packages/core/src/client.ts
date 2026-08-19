@@ -158,7 +158,7 @@ export class HelcimClient {
   }
 
   /* ------------------------------------------------------------------ */
-  /* Recurring — payment plans & subscriptions (read-only, offset paging)*/
+  /* Recurring - payment plans & subscriptions (read-only, offset paging)*/
   /* ------------------------------------------------------------------ */
 
   listPaymentPlans(

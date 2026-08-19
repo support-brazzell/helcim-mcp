@@ -20,7 +20,7 @@ is subject to change based on community feedback and Helcim API evolution.
     reversal, withdraw, or settle operations will be added without a separate
     high-risk feature flag and extensive review.
 - [ ] Streamable HTTP transport for the MCP server.
-- [ ] `helcim-mock` — a local mock Helcim API server for development and
+- [ ] `helcim-mock` - a local mock Helcim API server for development and
       testing (extracted from `packages/fixtures`).
 
 ## v0.3 (planned)
@@ -31,8 +31,8 @@ is subject to change based on community feedback and Helcim API evolution.
 
 ## Backlog / ideas
 
-- `helcim-dev` CLI — a developer CLI for Helcim (list, inspect, test).
-- Helcim Next.js starter — a reference integration.
+- `helcim-dev` CLI - a developer CLI for Helcim (list, inspect, test).
+- Helcim Next.js starter - a reference integration.
 - Maintained Helcim TypeScript SDK (if community demand warrants).
 - Kill Bill Helcim payment plugin.
 - Popular open-source commerce framework integrations.

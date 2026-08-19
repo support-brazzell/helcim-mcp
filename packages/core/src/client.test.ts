@@ -130,7 +130,7 @@ describe('pagination query building', () => {
 
   it('builds offset/limit/sortBy queries for recurring endpoints', async () => {
     const client = makeClient();
-    // Fresh Response per call — a single Response body can only be read once.
+    // Fresh Response per call - a single Response body can only be read once.
     fetchMock.mockImplementation(() => Promise.resolve(jsonResponse([])));
     await client.listPaymentPlans({ offset: 10, limit: 25, sortBy: 'id.desc' });
     expect(String(fetchMock.mock.calls[0][0])).toBe(

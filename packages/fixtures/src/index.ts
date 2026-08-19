@@ -1,7 +1,7 @@
 /**
  * Deterministic mock Helcim API responses and webhook test vectors.
  *
- * These fixtures are synthetic — they never contain real merchant or
+ * These fixtures are synthetic - they never contain real merchant or
  * customer data. They are shaped from the official Helcim OpenAPI contract
  * (API v2.2.0) so tests exercise realistic payload shapes.
  */

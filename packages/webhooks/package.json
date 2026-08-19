@@ -1,7 +1,7 @@
 {
   "name": "@helcim-mcp/webhooks",
   "version": "0.1.0",
-  "description": "Standalone Helcim webhook verification — HMAC SHA-256 signature verification, timestamp validation, replay protection, typed events, and safe logging.",
+  "description": "Standalone Helcim webhook verification - HMAC SHA-256 signature verification, timestamp validation, replay protection, typed events, and safe logging.",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

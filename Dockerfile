@@ -1,4 +1,4 @@
-# helcim-mcp — MCP server (read-only)
+# helcim-mcp - MCP server (read-only)
 #
 # Build: docker build -t helcim-mcp .
 # Run:   docker run --rm -e HELCIM_API_TOKEN=... helcim-mcp
