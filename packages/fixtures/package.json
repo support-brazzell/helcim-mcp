@@ -1,0 +1,40 @@
+{
+  "name": "@helcim-mcp/fixtures",
+  "version": "0.1.0",
+  "description": "Deterministic mock Helcim API responses and webhook test vectors for tests and local demos. Never contains real merchant data.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf dist",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "echo 'lint: (root prettier handles formatting)'",
+    "test": "vitest run"
+  },
+  "keywords": [
+    "helcim",
+    "mock",
+    "fixtures",
+    "test"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@helcim-mcp/core": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.5"
+  }
+}

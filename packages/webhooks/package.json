@@ -1,0 +1,40 @@
+{
+  "name": "@helcim-mcp/webhooks",
+  "version": "0.1.0",
+  "description": "Standalone Helcim webhook verification — HMAC SHA-256 signature verification, timestamp validation, replay protection, typed events, and safe logging.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf dist",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "echo 'lint: (root prettier handles formatting)'",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "keywords": [
+    "helcim",
+    "webhooks",
+    "hmac",
+    "sha256",
+    "verification",
+    "signature"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.5"
+  }
+}
