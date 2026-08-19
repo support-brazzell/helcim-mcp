@@ -1,0 +1,117 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint-format-typecheck-test-build:
+    name: Lint, format, typecheck, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.22.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Format check
+        run: pnpm format:check
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Build
+        run: pnpm build
+
+      - name: Test
+        run: pnpm test
+
+      - name: Smoke test (read-only server)
+        run: pnpm smoke
+
+  audit:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.22.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Audit dependencies
+        run: pnpm audit --prod
+
+  secret-scan:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Scan for secrets
+        run: |
+          set -e
+          # Fail if any real-looking token or verifier token is committed.
+          # Excludes documented placeholders like "your_token_here".
+          if grep -rE --include='*.ts' --include='*.js' --include='*.json' \
+            -E '(HELCIM_API_TOKEN|HELCIM_VERIFIER_TOKEN)\s*=\s*[A-Za-z0-9+/=_-]{20,}' . \
+            | grep -v 'your_\|CHANGE_ME\|example\|placeholder'; then
+            echo "ERROR: A real token appears to be committed. Refusing to proceed."
+            exit 1
+          fi
+          echo "No secrets found."
+
+  package:
+    name: Package validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.22.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
+
+      - name: Validate package contents
+        run: |
+          set -e
+          for pkg in core webhooks mcp fixtures; do
+            echo "=== @helcim-mcp/$pkg ==="
+            node -e "const p=require('./packages/$pkg/package.json'); console.log('name:', p.name, 'version:', p.version)"
+            test -d "packages/$pkg/dist" && echo "dist/ present" || { echo "ERROR: dist/ missing for $pkg"; exit 1; }
+          done
