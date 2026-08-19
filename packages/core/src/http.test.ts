@@ -3,6 +3,7 @@ import { HELCIM_BASE_URL, HELCIM_TEST_BASE_URL, HelcimHttpClient, toQueryString 
 import * as redactModule from './redact.js';
 import {
   HelcimApiError,
+  HelcimBusinessError,
   HelcimConfigError,
   HelcimNetworkError,
   HelcimParseError,
@@ -196,7 +197,7 @@ describe('successful responses', () => {
 });
 
 describe('HTTP 200 does NOT mean success (strictSuccess)', () => {
-  it('throws HelcimApiError when a 200 body carries errors and strictSuccess is set', async () => {
+  it('throws HelcimBusinessError when a 200 body carries errors and strictSuccess is set', async () => {
     const client = makeClient();
     fetchMock.mockResolvedValue(
       jsonResponse({ errors: { 'cardData[cardNumber]': 'Missing required data' } }, 200),
@@ -204,7 +205,7 @@ describe('HTTP 200 does NOT mean success (strictSuccess)', () => {
     const err = await client
       .request({ method: 'GET', path: '/customers', strictSuccess: true })
       .catch((e: unknown) => e);
-    expect(err).toBeInstanceOf(HelcimApiError);
+    expect(err).toBeInstanceOf(HelcimBusinessError);
     expect(err.code).toBe('BAD_REQUEST');
     expect(err.status).toBe(200);
     expect(err.messages).toEqual(['cardData[cardNumber]: Missing required data']);

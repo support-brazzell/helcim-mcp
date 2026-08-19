@@ -1,5 +1,6 @@
 import {
   HelcimApiError,
+  HelcimBusinessError,
   HelcimConfigError,
   HelcimNetworkError,
   HelcimParseError,
@@ -231,7 +232,7 @@ export class HelcimHttpClient {
     // 200 as success. Surface it when strictSuccess is enabled.
     if (opts.strictSuccess && parsed && typeof parsed === 'object' && 'errors' in parsed) {
       const code: HelcimErrorCode = 'BAD_REQUEST';
-      throw new HelcimApiError(formatHelcimError(parsed, res.status), {
+      throw new HelcimBusinessError(formatHelcimError(parsed, res.status), {
         code,
         status: res.status,
         errors: this.extractErrors(parsed),

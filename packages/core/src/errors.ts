@@ -84,16 +84,19 @@ export class HelcimError extends Error {
   readonly messages: string[];
   /** Original `errors` object from Helcim (kept as-is, never secrets). */
   readonly errors?: HelcimErrors;
+  /** The raw response body (redacted before storage). */
+  readonly rawBody?: string;
   readonly request?: { method: string; url: string };
   readonly responseHeaders?: Record<string, string>;
 
   constructor(message: string, opts: HelcimErrorOptions) {
     super(message);
-    this.name = 'HelcimError';
+    this.name = new.target.name;
     this.code = opts.code;
     this.status = opts.status;
     this.messages = normalizeErrors(opts.errors);
     this.errors = opts.errors;
+    this.rawBody = opts.rawBody;
     this.request = opts.request;
     this.responseHeaders = opts.responseHeaders;
     if (opts.cause !== undefined) {
@@ -124,7 +127,6 @@ export class HelcimRateLimitError extends HelcimError {
 
   constructor(message: string, opts: HelcimErrorOptions & { retryAfterSeconds?: number }) {
     super(message, opts);
-    this.name = 'HelcimRateLimitError';
     this.retryAfterSeconds = opts.retryAfterSeconds;
   }
 }

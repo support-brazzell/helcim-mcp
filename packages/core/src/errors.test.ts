@@ -103,7 +103,7 @@ describe('HelcimError hierarchy', () => {
       responseHeaders: { 'x-request-id': 'abc' },
     });
     expect(err).toBeInstanceOf(HelcimError);
-    expect(err.name).toBe('HelcimError');
+    expect(err.name).toBe('HelcimApiError');
     expect(err.code).toBe('BAD_REQUEST');
     expect(err.status).toBe(400);
     expect(err.messages).toEqual(['cardData[cardNumber]: Missing required data']);
@@ -131,6 +131,18 @@ describe('HelcimError hierarchy', () => {
     expect(new HelcimSafetyError('x', { code: 'SAFETY_BLOCKED' })).toBeInstanceOf(HelcimError);
     expect(new HelcimRateLimitError('x', { code: 'TOO_MANY_REQUESTS' })).toBeInstanceOf(
       HelcimError,
+    );
+  });
+
+  it('sets the correct .name on each subclass', () => {
+    expect(new HelcimApiError('x', { code: 'BAD_REQUEST' }).name).toBe('HelcimApiError');
+    expect(new HelcimBusinessError('x', { code: 'BAD_REQUEST' }).name).toBe('HelcimBusinessError');
+    expect(new HelcimNetworkError('x', { code: 'NETWORK' }).name).toBe('HelcimNetworkError');
+    expect(new HelcimParseError('x', { code: 'PARSE' }).name).toBe('HelcimParseError');
+    expect(new HelcimConfigError('x', { code: 'INVALID_CONFIG' }).name).toBe('HelcimConfigError');
+    expect(new HelcimSafetyError('x', { code: 'SAFETY_BLOCKED' }).name).toBe('HelcimSafetyError');
+    expect(new HelcimRateLimitError('x', { code: 'TOO_MANY_REQUESTS' }).name).toBe(
+      'HelcimRateLimitError',
     );
   });
 
