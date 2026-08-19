@@ -54,6 +54,7 @@ and **Transaction Processing: None**.
 git clone https://github.com/tejasghalsasi/helcim-mcp.git
 cd helcim-mcp
 pnpm install
+pnpm rebuild esbuild   # required: pnpm 11 blocks esbuild's postinstall by default
 pnpm build
 
 # Set your token (never commit it)
@@ -260,6 +261,7 @@ See [docs/environment.md](./docs/environment.md) for the full reference.
 
 ```bash
 pnpm install
+pnpm rebuild esbuild  # pnpm 11 blocks esbuild's postinstall by default
 pnpm build        # build all packages
 pnpm test         # run all tests
 pnpm typecheck    # type-check all packages

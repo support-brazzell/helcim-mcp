@@ -25,6 +25,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Rebuild native deps
+        run: pnpm rebuild esbuild
+
       - name: Format check
         run: pnpm format:check
 
@@ -64,7 +67,6 @@ jobs:
 
       - name: Audit dependencies
         run: pnpm audit --prod
-
   secret-scan:
     name: Secret scan
     runs-on: ubuntu-latest
