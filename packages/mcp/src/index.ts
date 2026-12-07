@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
-import { HelcimClient, HelcimError, redact } from '@helcim-mcp/core';
+import { HelcimClient, redact } from '@helcim-mcp/core';
 import { tools, redactSafe } from './tools.js';
+import { toErrorResult } from './output.js';
 
 /**
  * Creates the Helcim MCP server.
@@ -127,38 +128,6 @@ async function dispatchTool(name: string, args: unknown, client: HelcimClient): 
     default:
       throw new Error(`Unknown tool: ${name}`);
   }
-}
-
-/** Converts any error to a safe, redacted MCP error result. */
-function toErrorResult(err: unknown): { content: { type: 'text'; text: string }[]; isError: true } {
-  if (err instanceof HelcimError) {
-    return {
-      content: [
-        {
-          type: 'text',
-          text: JSON.stringify({
-            error: err.name,
-            code: err.code,
-            status: err.status,
-            messages: err.messages,
-          }),
-        },
-      ],
-      isError: true,
-    };
-  }
-  if (err instanceof Error) {
-    return {
-      content: [
-        { type: 'text', text: JSON.stringify({ error: err.name, message: redact(err.message) }) },
-      ],
-      isError: true,
-    };
-  }
-  return {
-    content: [{ type: 'text', text: JSON.stringify({ error: 'Unknown error' }) }],
-    isError: true,
-  };
 }
 
 /* ------------------------------------------------------------------ */

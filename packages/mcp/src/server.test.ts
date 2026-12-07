@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { tools, redactSafe } from './tools.js';
 import { redact } from '@helcim-mcp/core';
+import { HelcimApiError } from '@helcim-mcp/core';
+import { toErrorResult } from './output.js';
 
 /**
  * MCP server tests.
@@ -205,5 +207,26 @@ describe('redactSafe (tool output)', () => {
     expect(() => redactSafe({ '4111111111111111': 'first', '5555555555554444': 'second' })).toThrow(
       'object keys collide',
     );
+  });
+
+  it('preserves plausible named millisecond timestamps but redacts card-length numbers', () => {
+    expect(redactSafe({ timestamp: 1700000000000, cardNumber: 4111111111111 })).toEqual({
+      timestamp: 1700000000000,
+      cardNumber: '<redacted-card>',
+    });
+  });
+});
+
+describe('tool error output', () => {
+  it('redacts secrets from Helcim error messages', () => {
+    const error = new HelcimApiError('request failed', {
+      code: 'BAD_REQUEST',
+      errors: ['card 4111111111111111', 'token abc123def456ghi789jkl012mno345pqr678stu'],
+    });
+    const result = toErrorResult(error);
+    const text = result.content[0]!.text;
+    expect(text).not.toContain('4111111111111111');
+    expect(text).not.toContain('abc123def456ghi789jkl012mno345pqr678stu');
+    expect(JSON.parse(text).messages).toEqual(['card <redacted-card>', 'token <redacted-token>']);
   });
 });

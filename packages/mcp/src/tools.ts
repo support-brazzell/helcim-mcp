@@ -307,6 +307,15 @@ export function redactSafe(data: unknown, key = ''): unknown {
   if (typeof data === 'string') return redact(data);
   if (typeof data === 'number') {
     const digits = String(data);
+    // A named millisecond timestamp in a plausible range is not a card number.
+    if (
+      /^(timestamp|createdTimestamp|updatedTimestamp)$/i.test(key) &&
+      data >= 946684800000 &&
+      data <= 4102444800000 &&
+      Number.isInteger(data)
+    ) {
+      return data;
+    }
     if (/^\d{13,19}$/.test(digits)) return '<redacted-card>';
     if (/f6l4/i.test(key) && /^\d{10}$/.test(digits)) return '<redacted-card-f6l4>';
     return data;
