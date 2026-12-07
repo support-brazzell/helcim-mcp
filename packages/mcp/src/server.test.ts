@@ -174,10 +174,7 @@ describe('redactSafe (tool output)', () => {
     };
     const out = redactSafe(payload);
     expect(() => JSON.parse(JSON.stringify(out))).not.toThrow();
-    expect(out.phone).toBe(4035551234);
-    expect(out.transactionId).toBe(1234567890);
-    expect(out.amount).toBe(100.99);
-    expect(out.created).toBe('2024-05-13 12:49:06');
+    expect(out).toEqual(payload);
   });
 
   it('still redacts secrets in string values, recursively', () => {
@@ -185,8 +182,28 @@ describe('redactSafe (tool output)', () => {
       card: '4111111111111111',
       nested: { f6l4: '5454545454', token: 'abc123def456ghi789jkl012mno345pqr678stu' },
     });
-    expect(out.card).toBe('<redacted-card>');
-    expect(out.nested.f6l4).toBe('<redacted-card-f6l4>');
-    expect(out.nested.token).toBe('<redacted-token>');
+    expect(out).toEqual({
+      card: '<redacted-card>',
+      nested: { f6l4: '<redacted-card-f6l4>', token: '<redacted-token>' },
+    });
+  });
+
+  it('redacts numeric card data and sensitive object keys', () => {
+    const out = redactSafe({
+      cardNumber: 4111111111111111,
+      cardF6L4: 5454545454,
+      nested: [{ abc123def456ghi789jkl012mno345pqr678stu: 'safe' }],
+    });
+    expect(out).toEqual({
+      cardNumber: '<redacted-card>',
+      cardF6L4: '<redacted-card-f6l4>',
+      nested: [{ '<redacted-token>': 'safe' }],
+    });
+  });
+
+  it('fails closed when redacted keys collide', () => {
+    expect(() => redactSafe({ '4111111111111111': 'first', '5555555555554444': 'second' })).toThrow(
+      'object keys collide',
+    );
   });
 });
