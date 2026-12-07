@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { redactValue } from '@helcim-mcp/core';
 import type {
   ListCustomersQuery,
   ListInvoicesQuery,
@@ -290,3 +291,19 @@ export type {
   ListPaymentPlansQuery,
   ListSubscriptionsQuery,
 };
+
+/* ------------------------------------------------------------------ */
+/* Tool output redaction                                               */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Deep-redacts sensitive values (tokens, card numbers) in tool output.
+ *
+ * Only string values are redacted, so numeric IDs, phone numbers and amounts
+ * keep their JSON types. Redacting the serialized JSON instead would corrupt
+ * numeric values (a 10-digit number matches the F6L4 rule) and produce
+ * unparseable output.
+ */
+export function redactSafe<T>(data: T): T {
+  return redactValue(data);
+}

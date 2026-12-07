@@ -2,7 +2,7 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { HelcimClient, HelcimError, redact } from '@helcim-mcp/core';
-import { tools } from './tools.js';
+import { tools, redactSafe } from './tools.js';
 
 /**
  * Creates the Helcim MCP server.
@@ -127,11 +127,6 @@ async function dispatchTool(name: string, args: unknown, client: HelcimClient): 
     default:
       throw new Error(`Unknown tool: ${name}`);
   }
-}
-
-/** Deep-redacts sensitive values (tokens, card numbers) in tool output. */
-function redactSafe<T>(data: T): T {
-  return JSON.parse(redact(JSON.stringify(data))) as T;
 }
 
 /** Converts any error to a safe, redacted MCP error result. */

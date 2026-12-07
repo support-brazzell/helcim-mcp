@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { tools } from './tools.js';
+import { tools, redactSafe } from './tools.js';
 import { redact } from '@helcim-mcp/core';
 
 /**
@@ -158,5 +158,35 @@ describe('redaction in tool output', () => {
     const out = redact('invoice 28658838 created 2024-05-13 12:49:06');
     expect(out).toContain('28658838');
     expect(out).toContain('2024-05-13');
+  });
+});
+
+describe('redactSafe (tool output)', () => {
+  it('keeps numeric values intact so output stays valid JSON', () => {
+    // Regression: redacting the serialized JSON replaced 10-digit numbers
+    // with "<redacted-card-f6l4>", producing unparseable JSON.
+    const payload = {
+      customerId: 2488717,
+      phone: 4035551234,
+      transactionId: 1234567890,
+      amount: 100.99,
+      created: '2024-05-13 12:49:06',
+    };
+    const out = redactSafe(payload);
+    expect(() => JSON.parse(JSON.stringify(out))).not.toThrow();
+    expect(out.phone).toBe(4035551234);
+    expect(out.transactionId).toBe(1234567890);
+    expect(out.amount).toBe(100.99);
+    expect(out.created).toBe('2024-05-13 12:49:06');
+  });
+
+  it('still redacts secrets in string values, recursively', () => {
+    const out = redactSafe({
+      card: '4111111111111111',
+      nested: { f6l4: '5454545454', token: 'abc123def456ghi789jkl012mno345pqr678stu' },
+    });
+    expect(out.card).toBe('<redacted-card>');
+    expect(out.nested.f6l4).toBe('<redacted-card-f6l4>');
+    expect(out.nested.token).toBe('<redacted-token>');
   });
 });
